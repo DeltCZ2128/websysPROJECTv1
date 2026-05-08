@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — NovaWear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--surface:#141414;--surface2:#1e1e1e;
+  --border:#2a2a2a;--border2:#383838;
+  --txt:#f0ede8;--txt2:#888;--txt3:#555;
+  --accent:#e8d5a3;--accent2:#c4a86b;
+  --red:#e05252;--white:#f0ede8;
+  --ff-display:'Bebas Neue',sans-serif;
+  --ff-body:'DM Sans',sans-serif;
+  --ff-mono:'DM Mono',monospace;
+  --r:4px;--r2:8px;
+}
+.light{
+  --bg:#f5f2ed;--surface:#fff;--surface2:#f0ede6;
+  --border:#e0dbd3;--border2:#ccc;
+  --txt:#1a1a1a;--txt2:#666;--txt3:#999;
+  --accent:#8b6914;--accent2:#a07820;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--ff-body);font-size:15px;line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:58px;transition:background .3s}
+.nav-logo{font-family:var(--ff-display);font-size:1.6rem;letter-spacing:3px;color:var(--accent);text-decoration:none;cursor:pointer}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--txt2);text-decoration:none;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--txt)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.search-wrap{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:var(--r);padding:6px 12px;background:var(--surface2)}
+.search-wrap input{background:none;border:none;outline:none;color:var(--txt);font-family:var(--ff-body);font-size:13px;width:120px}
+.search-wrap input::placeholder{color:var(--txt3)}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--txt2);padding:6px;border-radius:var(--r);transition:color .2s,background .2s;display:flex;align-items:center;justify-content:center}
+.icon-btn:hover{color:var(--txt);background:var(--surface2)}
+.cart-wrap{position:relative}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;font-size:9px;font-weight:500;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-family:var(--ff-mono)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r2);padding:14px 20px;font-size:13px;color:var(--txt);z-index:999;transform:translateY(80px);opacity:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s;display:flex;align-items:center;gap:10px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ABOUT SECTION */
+.about-hero{background:var(--surface2);padding:4rem 2rem;text-align:center;border-bottom:1px solid var(--border)}
+.about-hero h1{font-family:var(--ff-display);font-size:3.5rem;letter-spacing:2px;margin-bottom:1rem}
+.about-hero p{font-size:1.1rem;color:var(--txt2);max-width:600px;margin:0 auto}
+
+.about-section{max-width:1000px;margin:0 auto;padding:3rem 2rem}
+.about-heading{font-family:var(--ff-display);font-size:2rem;letter-spacing:1px;margin-bottom:1.5rem;color:var(--accent)}
+.about-text{font-size:15px;color:var(--txt2);line-height:1.8;margin-bottom:2rem}
+.about-text p{margin-bottom:1.5rem}
+
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin:3rem 0}
+.value-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;text-align:center}
+.value-icon{font-size:2.5rem;margin-bottom:1rem}
+.value-title{font-family:var(--ff-display);font-size:1.3rem;letter-spacing:1px;margin-bottom:.5rem}
+.value-desc{font-size:13px;color:var(--txt2);line-height:1.7}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin:3rem 0}
+.team-member{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.team-member-img{width:100%;height:200px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.team-member-info{padding:1.5rem;text-align:center}
+.team-name{font-weight:500;font-size:14px;margin-bottom:.3rem}
+.team-role{font-family:var(--ff-mono);font-size:11px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+@media(max-width:700px){.footer-inner{grid-template-columns:1fr 1fr}}
+.footer-logo{font-family:var(--ff-display);font-size:1.8rem;letter-spacing:3px;color:var(--accent);margin-bottom:10px}
+.footer-desc{font-size:13px;color:var(--txt2);line-height:1.7;max-width:240px}
+.footer-col h4{font-family:var(--ff-mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--txt3);margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px}
+.footer-col a{color:var(--txt2);text-decoration:none;font-size:13px;transition:color .2s;cursor:pointer}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:var(--txt3);font-family:var(--ff-mono)}
+
+svg.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="navigate('index.html')">NOVAWEAR</a>
+  <ul class="nav-links">
+    <li><a onclick="navigate('shop.html')">Shop</a></li>
+    <li><a onclick="navigate('collection.html')">Collections</a></li>
+    <li><a onclick="navigate('about.html')">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <svg class="icon" style="width:14px;height:14px;color:var(--txt3)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search...">
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">
+      <svg class="icon" id="themeIcon"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="icon-btn cart-wrap" onclick="navigate('cart.html')" title="Cart">
+      <svg class="icon"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <h1>About NovaWear</h1>
+  <p>Engineered for champions. Designed for everyone. Since 1998, we've been pushing the boundaries of athletic footwear innovation.</p>
+</div>
+
+<!-- ABOUT CONTENT -->
+<div class="about-section">
+  <div class="about-text">
+    <h2 class="about-heading">Our Story</h2>
+    <p>Founded in 1998 by two former athletes with a vision to revolutionize performance footwear, NovaWear began in a small garage with nothing but passion and purpose. What started as an obsession with building the perfect shoe became a global movement.</p>
+    <p>Today, NovaWear is trusted by millions of athletes and everyday adventurers around the world. We remain committed to our core mission: creating innovative footwear that elevates performance, style, and comfort without compromise.</p>
+  </div>
+
+  <h2 class="about-heading">Our Values</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">⚡</div>
+      <h3 class="value-title">Innovation</h3>
+      <p class="value-desc">We push boundaries and challenge conventions to deliver cutting-edge footwear technology.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">♻️</div>
+      <h3 class="value-title">Sustainability</h3>
+      <p class="value-desc">Environmental responsibility guides every decision we make, from materials to manufacturing.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h3 class="value-title">Community</h3>
+      <p class="value-desc">We build connections with athletes and fans, creating a community united by passion.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🎯</div>
+      <h3 class="value-title">Excellence</h3>
+      <p class="value-desc">Every product reflects our uncompromising commitment to quality and performance.</p>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <h2 class="about-heading">Our Team</h2>
+    <p>Our team of designers, engineers, and visionaries work tirelessly to bring innovation to life. Comprised of former athletes, passionate technologists, and creative minds, we bring diverse perspectives to the challenge of building tomorrow's footwear.</p>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-member">
+      <div class="team-member-img">👟</div>
+      <div class="team-member-info">
+        <div class="team-name">Sarah Chen</div>
+        <div class="team-role">Chief Designer</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="team-member-img">🔬</div>
+      <div class="team-member-info">
+        <div class="team-name">Marcus Rodriguez</div>
+        <div class="team-role">Head of Innovation</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="team-member-img">🏃</div>
+      <div class="team-member-info">
+        <div class="team-name">Alex Johnson</div>
+        <div class="team-role">Performance Director</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="team-member-img">🌱</div>
+      <div class="team-member-info">
+        <div class="team-name">Elena Williams</div>
+        <div class="team-role">Sustainability Lead</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <h2 class="about-heading">Looking Forward</h2>
+    <p>As we move into 2026 and beyond, we're more committed than ever to our mission. We're investing in next-generation materials, partnering with athletes to refine our designs, and working toward a more sustainable future for athletic footwear.</p>
+    <p>Join us on this journey. Whether you're a competitive athlete or someone who simply refuses to settle for ordinary, NovaWear is engineered for you.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">NOVAWEAR</div>
+      <p class="footer-desc">Premium athletic footwear engineered for performance and style.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a onclick="navigate('shop.html')">All Products</a></li>
+        <li><a onclick="navigate('collection.html')">Collections</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="navigate('about.html')">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Shipping</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 NovaWear. All rights reserved.</p>
+    <p class="footer-copy">Privacy Policy — Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+// Theme Toggle
+document.getElementById('themeToggle').addEventListener('click', () => {
+  document.documentElement.classList.toggle('light');
+  localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+});
+
+// Load theme
+if (localStorage.getItem('theme') === 'light') {
+  document.documentElement.classList.add('light');
+}
+
+// Cart Management
+function updateCartBadge() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  document.getElementById('cartBadge').textContent = cart.length;
+}
+
+function navigate(page) {
+  window.location.href = page;
+}
+
+// Initialize
+updateCartBadge();
+
+// Search functionality
+const searchInput = document.querySelector('.search-wrap input');
+if (searchInput) {
+  searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && searchInput.value.trim()) {
+      localStorage.setItem('searchQuery', searchInput.value);
+      navigate('shop.html');
+    }
+  });
+}
+</script>
+</body>
+</html>
